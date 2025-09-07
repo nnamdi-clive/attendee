@@ -1,4 +1,5 @@
 import os
+import dj_database_url
 
 from .base import *
 
@@ -15,6 +16,10 @@ DATABASES = {
         "PORT": "5432",
     }
 }
+
+# Allow overriding with a single Postgres URI (e.g. postgres://user:pass@host:5432/dbname)
+if os.getenv("DATABASE_URL"):
+    DATABASES["default"] = dj_database_url.parse(os.getenv("DATABASE_URL"), conn_max_age=600, ssl_require=False)
 
 # Log more stuff in development
 LOGGING = {
